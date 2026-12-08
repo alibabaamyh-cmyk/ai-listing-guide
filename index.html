@@ -142,6 +142,16 @@ footer b{color:#fff}
   .flow,.rules,.deps,.cards,.opts{grid-template-columns:1fr}
   .run{grid-template-columns:1fr}
 }
+.flow.three{grid-template-columns:repeat(3,1fr)}
+.deps.three{grid-template-columns:repeat(3,1fr)}
+.cards.two{grid-template-columns:repeat(2,1fr)}
+.imgplan{margin-top:16px;overflow-x:auto}
+.imgplan table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}
+.imgplan th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:700}
+.imgplan td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+.imgplan td:first-child{font-weight:800;white-space:nowrap;color:var(--orange-dk)}
+.imgplan tr.shared td{background:var(--orange-t)}
+@media (max-width:900px){.flow.three,.deps.three,.cards.two{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -150,8 +160,8 @@ footer b{color:#fff}
   <div class="brand">AI 批量發品<span>指南</span></div>
   <div class="spacer"></div>
   <a href="#flow">流程在做什麼</a>
-  <a href="#quiz">找出適合的版本</a>
-  <a href="#compare">版本比較</a>
+  <a href="#quiz">從哪一步開始</a>
+  <a href="#compare">兩種用法</a>
   <a href="#run">開始使用</a>
   <a href="#rules">5 條底線</a>
 </div></nav>
@@ -159,186 +169,158 @@ footer b{color:#fff}
 <header class="hero"><div class="wrap">
   <div class="kicker">阿里巴巴國際站｜AI Agent 發品實戰</div>
   <div class="strike">沒人力，發不完？</div>
-  <h1>手上的產品資料，<br>交給 AI 變成<em>能接詢盤的商品頁</em></h1>
-  <p class="lead">把圖片、型錄、官網或 Excel 交給 AI，照著流程走，就能得到英文標題、批量發品表、詳情頁文案和主圖規劃。這一頁幫你看懂流程，並在 30 秒內選出適合你的版本。</p>
+  <h1>先說清楚你好在哪，<br>再讓 AI 把產品變成<em>能直接匯入的商品檔</em></h1>
+  <p class="lead">三個步驟：AI 先像顧問一樣問出你的真實優勢，再把雜亂的產品資料整理成總表，最後產出可以直接上傳國際站的批量發品檔，附中文對照和自檢結果。</p>
   <div class="chips">
-    <span class="chip">英文標題 3 版</span><span class="chip">批量發品表</span><span class="chip">詳情頁 8 模塊</span><span class="chip">6 張主圖規劃</span><span class="chip">上架前自檢</span>
+    <span class="chip">公司定位文案（中英）</span><span class="chip">旺舖 Banner＋共用主圖</span><span class="chip">中英商品資料總表</span><span class="chip">3 版英文標題</span><span class="chip">可匯入的商品檔</span><span class="chip">自動自檢</span>
   </div>
-  <a class="btn primary" href="#quiz">30 秒找出適合我的版本</a>
+  <a class="btn primary" href="#quiz">30 秒找出從哪一步開始</a>
   <a class="btn ghost" href="#flow" style="margin-left:8px">先看懂流程</a>
 </div></header>
 
 <section id="flow" class="alt"><div class="wrap">
   <div class="kicker">流程在做什麼</div>
-  <h2>5 個步驟，從零散資料到完整商品頁</h2>
-  <p class="lead">每一步都有明確的輸入和產出。第 ① 步整理出的「商品資料總表」，是後面所有步驟唯一的事實來源。</p>
-  <div class="flow">
+  <h2>3 個步驟，從「說不出優勢」到「能直接匯入」</h2>
+  <p class="lead">① 和 ② 確認過的結果，是第 ③ 步唯一的事實來源。AI 不會自己補你沒說過的認證、數字或客戶案例。</p>
+  <div class="flow three">
     <div class="step">
-      <div class="num">1</div><h3>資料整理</h3>
-      <p class="what">把零散的圖片、型錄、官網、Excel 整理成一份總表，標出缺什麼。</p>
-      <div class="io"><div><b>你提供</b>　產品資料</div><div><b>AI 產出</b>　商品資料總表</div></div>
-      <span class="stop">一定要停下來確認</span>
+      <div class="num">1</div><h3>公司定位</h3>
+      <p class="what">AI 當你的建站顧問，一題一題問出客戶為什麼跟你買，只留下有證據的優勢。</p>
+      <div class="io"><div><b>你提供</b>　回答問題；公司簡介、官網、工廠照片（有的話）</div><div><b>AI 產出</b>　公司定位文案（中英）、旺舖 Banner prompt（1960×900）、共用主圖 prompt ×3</div></div>
+      <span class="stop">確認優勢卡與文案</span>
     </div>
     <div class="step">
-      <div class="num">2</div><h3>標題＋批量表</h3>
-      <p class="what">產生 3 版英文標題，把資料對應到批量發品模板的欄位。</p>
-      <div class="io"><div><b>你提供</b>　總表（第 ① 步確認版）、<a href="https://raw.githubusercontent.com/alibabaamyh-cmyk/alibaba_store/main/bulk-upload-template.xlsx" download style="color:#ea6a1f;text-decoration:underline;font-weight:600">發品模板 ↓</a></div><div><b>AI 產出</b>　標題、欄位對照表</div></div>
-      <span class="stop soft">挑選標題版本</span>
-    </div>
-    <div class="step">
-      <div class="num">3</div><h3>詳情頁</h3>
-      <p class="what">照 AIDA 排 8 個模塊，逐屏寫出英文文案和建議配圖。</p>
-      <div class="io"><div><b>你提供</b>　總表（第 ① 步確認版）</div><div><b>AI 產出</b>　詳情頁腳本</div></div>
-      <span class="stop soft">確認宣稱屬實</span>
-    </div>
-    <div class="step">
-      <div class="num">4</div><h3>圖片規劃</h3>
-      <p class="what">規劃 6 張主圖與詳情頁配圖：用現有照片、AI 處理，還是補拍。</p>
-      <div class="io"><div><b>你提供</b>　總表（第 ① 步確認版）、詳情頁腳本（第 ③ 步）、產品照</div><div><b>AI 產出</b>　圖片規劃、生圖 prompt、補拍清單</div></div>
-      <span class="stop soft">確認產品沒變形</span>
+      <div class="num">2</div><h3>商品資料整理</h3>
+      <p class="what">把圖片、PDF、官網、Excel 分類歸納，列出核心屬性，另外檢查 MOQ、價格、交期有沒有。</p>
+      <div class="io"><div><b>你提供</b>　所有產品資料</div><div><b>AI 產出</b>　商品資料總表（中英）、交易條件檢查表、待補與矛盾清單</div></div>
+      <span class="stop">回答矛盾、補交易條件</span>
     </div>
     <div class="step last">
-      <div class="num">5</div><h3>上架前自檢</h3>
-      <p class="what">用 26 項清單逐項檢查標題、主圖、詳情頁，列出優先修改項目。</p>
-      <div class="io"><div><b>你提供</b>　商品頁網址或截圖</div><div><b>AI 產出</b>　檢查報告、改寫建議</div></div>
-      <span class="stop soft">依報告修正</span>
+      <div class="num">3</div><h3>國際站商品檔</h3>
+      <p class="what">每款產品：關鍵詞、3 版標題、痛點、專屬 FAQ，填進模板，附生圖 prompt 和自檢。</p>
+      <div class="io"><div><b>你提供</b>　① 的定位、② 的總表、<a href="https://raw.githubusercontent.com/alibabaamyh-cmyk/alibaba_store/main/bulk-upload-template.xlsx" download style="color:#ea6a1f;text-decoration:underline;font-weight:600">發品模板 ↓</a></div><div><b>AI 產出</b>　匯入檔（全英文）、對照檔（中文翻譯、生圖 prompt、自檢結果）</div></div>
+      <span class="stop soft">先試 1 款再批量</span>
     </div>
   </div>
 
   <h3 style="margin-top:40px">順序哪些是固定的？</h3>
-  <div class="deps">
-    <div class="dep must"><b>① 一定最先</b><span>後面每一步都只讀總表，總表錯了，全部跟著錯。</span></div>
-    <div class="dep"><b>② 和 ③ 可以對調</b><span>兩者都只需要總表，彼此沒有相依，也可以一起做。</span></div>
-    <div class="dep"><b>④ 在 ③ 之後</b><span>詳情頁配圖要照第 ③ 步的「建議配圖」規劃；主圖可以先做。</span></div>
-    <div class="dep must"><b>⑤ 一定最後</b><span>要有上架後的商品頁才能檢查；也可以單獨拿來檢查已上架的商品。</span></div>
+  <div class="deps three">
+    <div class="dep"><b>① 和 ② 可以對調</b><span>兩步互不依賴，先做哪一個都可以，也可以分兩天做。</span></div>
+    <div class="dep must"><b>③ 一定最後</b><span>標題、痛點、FAQ 要用到 ① 的優勢和 ② 的事實，兩份都確認過才開始。</span></div>
+    <div class="dep must"><b>③ 先做 1 款</b><span>第 1 款做完、確認滿意，再當範本一次處理 5–10 款。</span></div>
   </div>
 
-  <h3 style="margin-top:40px">為什麼不一次全部做完？</h3>
+  <h3 style="margin-top:40px">6 張主圖怎麼分工？</h3>
+  <div class="imgplan"><table>
+    <tr><th>位置</th><th>內容</th><th>誰做</th></tr>
+    <tr><td>圖 1</td><td>產品主圖：產品居中、乾淨背景、一個核心賣點</td><td>第 ③ 步，每款產品各做，以你的照片為底</td></tr>
+    <tr><td>圖 2</td><td>細節展示：關鍵細節、工藝、材質</td><td>第 ③ 步，每款產品各做，以你的照片為底</td></tr>
+    <tr><td>圖 3</td><td>產品優勢＋應用場景：產品在真實使用中</td><td>第 ③ 步，每款產品各做，以你的照片為底</td></tr>
+    <tr class="shared"><td>圖 4–6</td><td>公司實力／品管與認證／合作流程</td><td>第 ① 步做一次，全店共用</td></tr>
+  </table></div>
+
+  <h3 style="margin-top:40px">為什麼要分三步，不一次做完？</h3>
   <div class="why">
-    <div><h3>資料缺，AI 會自己補</h3><p>沒有停下來問的機會，AI 很容易編出認證、MOQ、痛點。第 ① 步之後的確認，就是在擋這件事。</p></div>
-    <div><h3>錯誤會一路傳下去</h3><p>規格看錯一個數字，標題、詳情頁、圖片全部跟著錯。分段的話，在源頭改一次就好。</p></div>
+    <div><h3>資料缺，AI 會自己補</h3><p>沒有停下來問的機會，AI 很容易編出認證、MOQ、客戶案例。每一步的確認，就是在擋這件事。</p></div>
+    <div><h3>錯誤會一路傳下去</h3><p>規格看錯一個數字，標題、描述、圖片全部跟著錯。分段的話，在源頭改一次就好。</p></div>
     <div><h3>輸出太長，品質會下降</h3><p>一次產出幾千字，AI 後半段常常越寫越草率，甚至中途斷掉。</p></div>
   </div>
 </div></section>
 
 <section id="quiz"><div class="wrap">
-  <div class="kicker">找出適合的版本</div>
-  <h2>回答 3 個問題，馬上知道該用哪個版本</h2>
-  <p class="lead">同一套流程有 4 種用法，差別在你的狀況、產品數量和資料齊全度。</p>
+  <div class="kicker">從哪一步開始</div>
+  <h2>回答 3 個問題，馬上知道從哪一步開始</h2>
+  <p class="lead">已經有的東西不用重做。看看你手上有什麼，直接從需要的那一步開始。</p>
   <div class="quiz">
     <div>
-      <div class="q" data-q="status"><div class="qt">1. 你現在的狀況？</div><div class="opts">
-        <button class="opt" data-v="new">還沒上架<small>要新上架商品</small></button>
-        <button class="opt" data-v="live">已經上架<small>想知道哪裡要改</small></button></div></div>
-      <div class="q" data-q="qty"><div class="qt">2. 一次要處理幾款產品？</div><div class="opts">
+      <div class="q" data-q="pos"><div class="qt">1. 你能用數字或案例，說出客戶為什麼跟你買嗎？</div><div class="opts">
+        <button class="opt" data-v="yes">可以<small>旺舖介紹也已經寫好</small></button>
+        <button class="opt" data-v="no">說不太出來<small>只會說品質好、價格優</small></button></div></div>
+      <div class="q" data-q="data"><div class="qt">2. 你的產品資料整理好了嗎？</div><div class="opts">
+        <button class="opt" data-v="full">已經是一份完整的表<small>含規格、MOQ、價格、交期</small></button>
+        <button class="opt" data-v="messy">很亂<small>散在圖片、型錄、官網、不同 Excel</small></button></div></div>
+      <div class="q" data-q="qty"><div class="qt">3. 這次要上架幾款產品？</div><div class="opts">
         <button class="opt" data-v="few">1–3 款</button>
         <button class="opt" data-v="many">4 款以上</button></div></div>
-      <div class="q" data-q="data"><div class="qt">3. 你手上的資料齊全嗎？</div><div class="opts">
-        <button class="opt" data-v="full">大多齊全<small>規格、價格、MOQ、認證都有</small></button>
-        <button class="opt" data-v="thin">很多要補<small>只有圖片或型錄</small></button></div></div>
     </div>
     <div class="result" id="result">
-      <div class="rk">推薦版本</div>
+      <div class="rk">建議做法</div>
       <h3 id="r-title">回答左邊的問題</h3>
-      <p id="r-desc" class="empty">選完 3 題，這裡會告訴你最適合的版本、原因，以及怎麼開始。</p>
+      <p id="r-desc" class="empty">選完 3 題，這裡會告訴你從哪一步開始、要做哪幾步。</p>
       <ul id="r-why"></ul>
-      <a class="btn primary" id="r-go" href="#run" style="display:none">前往這個版本</a>
+      <a class="btn primary" id="r-go" href="#run" style="display:none">開始使用</a>
       <div class="alt" id="r-alt" style="display:none"></div>
     </div>
   </div>
 </div></section>
 
 <section id="compare" class="alt"><div class="wrap">
-  <div class="kicker">版本比較</div>
-  <h2>4 種用法，一張表看懂差別</h2>
-  <div class="cards">
+  <div class="kicker">兩種用法</div>
+  <h2>同一套流程，兩種用法</h2>
+  <p class="lead">步驟和產出都一樣，差別在你的 AI 工具能不能上傳技能（Skill）。</p>
+  <div class="cards two">
     <div class="vcard" id="c-skill"><span class="tag t-skill">A｜Skill 版</span><h3>一句話啟動</h3>
-      <p class="for">你的 AI 工具可以安裝技能（Skill）時使用。規則都裝好了，還會自動算標題字元、安全地填好 Excel。</p>
-      <dl><dt>需要</dt><dd>Skill 壓縮包＋支援 Skill 的 AI</dd><dt>停下來確認</dt><dd>4 次（每一步）</dd><dt>一次處理</dt><dd>先 1 款，再 5–10 款</dd><dt>最大優點</dt><dd>自動填表，下拉選單不會壞</dd></dl></div>
-    <div class="vcard" id="c-three"><span class="tag t-three">B｜三段簡化版</span><h3>大多數商家</h3>
-      <p class="for">任何 AI 都能用。資料整理後確認一次，標題、批量表、詳情頁、圖片規劃一段做完。</p>
-      <dl><dt>需要</dt><dd>3 段 prompt</dd><dt>停下來確認</dt><dd>1 次＋每款產品檢查</dd><dt>一次處理</dt><dd>最多 3 款</dd><dt>最大優點</dt><dd>步驟少，最快看到成果</dd></dl></div>
-    <div class="vcard" id="c-five"><span class="tag t-five">C｜五段完整版</span><h3>資料缺、想仔細把關</h3>
-      <p class="for">任何 AI 都能用。每一步都停下來確認，適合資料不齊、產品多、要逐項確認的人。</p>
-      <dl><dt>需要</dt><dd>5 段 prompt</dd><dt>停下來確認</dt><dd>每一步</dd><dt>一次處理</dt><dd>先 1 款，再 5–10 款</dd><dt>最大優點</dt><dd>錯誤最少，改起來最容易</dd></dl></div>
-    <div class="vcard" id="c-check"><span class="tag t-check">D｜只做自檢</span><h3>已上架商品</h3>
-      <p class="for">商品已經在架上，想先知道哪裡沒做好，再決定要改什麼。</p>
-      <dl><dt>需要</dt><dd>1 段 prompt</dd><dt>停下來確認</dt><dd>不需要</dd><dt>一次處理</dt><dd>1 個商品頁</dd><dt>最大優點</dt><dd>5 分鐘拿到修改清單</dd></dl></div>
+      <p class="for">AI 工具的技能設定可以「上傳壓縮包」時使用。規則都裝好了，Excel 直接在原模板上填，自檢自動跑。</p>
+      <dl><dt>需要</dt><dd>Skill 壓縮包＋可上傳技能的 AI 工具</dd><dt>停下來確認</dt><dd>每一步</dd><dt>一次處理</dt><dd>先 1 款，再 5–10 款</dd><dt>最大優點</dt><dd>下拉選單不會壞，標題字元數自動算</dd></dl></div>
+    <div class="vcard" id="c-three"><span class="tag t-three">B｜三段 prompt 版</span><h3>任何 AI 都能用</h3>
+      <p class="for">複製 3 段 prompt，照順序貼給 AI。AI 不能產生 Excel 時，會改用表格列出內容，由你貼進模板。</p>
+      <dl><dt>需要</dt><dd>3 段 prompt＋發品模板</dd><dt>停下來確認</dt><dd>每一步</dd><dt>一次處理</dt><dd>先 1 款，再 5–10 款</dd><dt>最大優點</dt><dd>不用安裝，馬上開始</dd></dl></div>
   </div>
 </div></section>
 
 <section id="run"><div class="wrap">
   <div class="kicker">開始使用</div>
-  <h2>選好版本，照著做</h2>
-  <p class="lead">每一段 prompt 都可以直接複製。〔 〕裡的內容換成你的資料。建議在同一個對話裡依序貼上，AI 才接得上前一步的結果。</p>
+  <h2>選好用法，照著做</h2>
+  <p class="lead">每一段 prompt 都可以直接複製，〔 〕或 [ ] 裡的內容換成你的資料。① 和 ② 確認後的結果要存下來，第 ③ 步會用到。</p>
   <div class="dl">
     <a href="https://raw.githubusercontent.com/alibabaamyh-cmyk/alibaba_store/main/bulk-upload-template.xlsx" download><span class="ic2">↓</span><span>批量發品模板<small>bulk-upload-template.xlsx</small></span></a>
     <a href="alibaba-listing-workflow.zip" download><span class="ic2">↓</span><span>Skill 壓縮包（A 版使用）<small>alibaba-listing-workflow.zip</small></span></a>
   </div>
   <div class="tabs">
     <button class="tab" data-p="skill">A｜Skill 版</button>
-    <button class="tab on" data-p="three">B｜三段簡化版</button>
-    <button class="tab" data-p="five">C｜五段完整版</button>
-    <button class="tab" data-p="check">D｜只做自檢</button>
+    <button class="tab on" data-p="three">B｜三段 prompt 版</button>
   </div>
 
   <div class="panel" id="p-skill"><div class="runs">
     <div class="run"><div class="rn">1</div><div><h3>安裝 Skill</h3><p>下載 <a href="alibaba-listing-workflow.zip" download><b>alibaba-listing-workflow.zip</b></a>，到 AI 工具的技能（Skills）設定按「上傳 → 選擇壓縮包」，直接上傳這個 zip，不用解壓縮。</p>
-      <div class="you"><b>注意：</b>如果你的 AI 工具無法安裝技能檔，就改用三段或五段版，效果一樣。</div></div></div>
-    <div class="run"><div class="rn">2</div><div><h3>一句話開始</h3><p>上傳產品資料和批量發品模板，然後說：</p>
-      <details class="pr" open><summary>開場指令</summary><div class="bar"><button class="copy" data-t="t-skill">複製</button></div><pre class="prompt" id="t-skill">請用 alibaba-listing-workflow 這個技能，幫我把附上的商品資料跑批量發品流程。先從第 ① 步資料整理開始，做完停下來讓我確認。
-我的資料：〔上傳圖片、型錄、Excel，或貼上官網網址〕
+      <div class="you"><b>注意：</b>如果你的 AI 工具無法上傳技能，就改用 B｜三段 prompt 版，步驟和產出都一樣。</div></div></div>
+    <div class="run"><div class="rn">2</div><div><h3>一句話開始</h3><p>選一個起點，貼上對應的開場指令：</p>
+      <details class="pr" open><summary>從 ① 公司定位開始</summary><div class="bar"><button class="copy" data-t="t-skill1">複製</button></div><pre class="prompt" id="t-skill1">請用 alibaba-listing-workflow 這個技能，從第 ① 步公司定位開始，像顧問一樣一題一題問我。
+我的公司資料（有的話）：〔公司簡介、官網網址，或上傳工廠／團隊照片〕</pre></details>
+      <details class="pr"><summary>從 ② 商品資料整理開始</summary><div class="bar"><button class="copy" data-t="t-skill2">複製</button></div><pre class="prompt" id="t-skill2">請用 alibaba-listing-workflow 這個技能，從第 ② 步商品資料整理開始，把附上的產品資料整理成商品資料總表。
+我的資料：〔上傳圖片、型錄、Excel，或貼上官網網址〕</pre></details>
+      <details class="pr"><summary>①② 都完成了，做 ③ 商品檔</summary><div class="bar"><button class="copy" data-t="t-skill3">複製</button></div><pre class="prompt" id="t-skill3">請用 alibaba-listing-workflow 這個技能，做第 ③ 步國際站商品檔。先做第 1 款產品，做完停下來讓我確認。
+公司定位：〔貼上第 ① 步確認的內容〕
+商品資料總表：〔上傳第 ② 步確認的總表〕
 批量發品模板：bulk-upload-template.xlsx（已附上）</pre></details></div></div>
-    <div class="run"><div class="rn">3</div><div><h3>每一步確認後說「繼續」</h3><p>AI 會依序完成 5 個步驟，每一步停下來讓你確認。標題字元數會自動檢查，Excel 會在原模板上填寫，下拉選單不會被破壞。</p>
-      <div class="you"><b>你要做的：</b>確認事實、回答矛盾、補充目標買家與痛點；填好的 Excel 先用 1 款產品上傳測試。</div></div></div>
+    <div class="run"><div class="rn">3</div><div><h3>每一步確認後說「繼續」</h3><p>AI 每一步都會停下來讓你確認。第 ③ 步會直接產出兩個檔案：可以上傳的匯入檔，和含中文翻譯、生圖 prompt、自檢結果的對照檔。</p>
+      <div class="you"><b>你要做的：</b>用對照檔核對內容、補齊黃色欄位；照生圖 prompt 做好圖片，上傳到圖片銀行後把網址填回去；先上傳 1 款測試。</div></div></div>
   </div></div>
 
   <div class="panel on" id="p-three"><div class="runs">
-    <div class="run"><div class="rn">1</div><div><h3>第 1 段：資料整理</h3><p>把所有資料整理成「商品資料總表」，AI 會列出缺什麼、哪裡有矛盾。</p>
-      <details class="pr"><summary>Prompt ①：資料整理</summary><div class="bar"><button class="copy" data-t="P1">複製</button></div><pre class="prompt" data-src="P1"></pre></details>
-      <div class="you"><b>你要做的：</b>確認事實、回答矛盾，並用口語補充目標買家、買家痛點、對比優勢、工廠資料。例如「客人最怕穿了悶熱」「交期 14 天，比同行快」。</div></div></div>
-    <div class="run"><div class="rn">2</div><div><h3>第 2 段：標題＋批量表＋詳情頁＋圖片規劃</h3><p>一款產品全部做完再做下一款，一次最多 3 款。寫不完時輸入「繼續」。</p>
-      <details class="pr"><summary>第 2 段合併版 prompt</summary><div class="bar"><button class="copy" data-t="PM">複製</button></div><pre class="prompt" data-src="PM"></pre></details>
-      <div class="you"><b>你要做的：</b>標題字元數用工具再核對一次；欄位對照表用「選擇性貼上 → 只貼值」貼進模板；文案要改時說「只重寫 P01 的第 3 屏，並更新對應配圖」。</div></div></div>
-    <div class="run"><div class="rn">3</div><div><h3>第 3 段：上架後自檢</h3><p>上架後貼上商品頁，AI 用 26 項清單逐項檢查，列出優先修改的 5 件事。</p>
-      <details class="pr"><summary>Prompt ⑤：上架前自檢</summary><div class="bar"><button class="copy" data-t="P5">複製</button></div><pre class="prompt" data-src="P5"></pre></details></div></div>
+    <div class="run"><div class="rn">1</div><div><h3>Prompt ①：公司定位</h3><p>AI 一題一題問你，找出有證據的真實優勢，再寫成中英定位文案、旺舖 Banner 和共用主圖 prompt。大約 10–15 分鐘。</p>
+      <details class="pr"><summary>Prompt ①：公司定位</summary><div class="bar"><button class="copy" data-t="P1">複製</button></div><pre class="prompt" data-src="P1"></pre></details>
+      <div class="you"><b>你要做的：</b>一題一題回答，不知道就說「跳過」。確認優勢卡和文案後，把整份結果存下來。</div></div></div>
+    <div class="run"><div class="rn">2</div><div><h3>Prompt ②：商品資料整理</h3><p>把雜亂的資料分類、歸納成中英商品資料總表，列出缺什麼、哪裡有矛盾。</p>
+      <details class="pr"><summary>Prompt ②：商品資料整理</summary><div class="bar"><button class="copy" data-t="P2">複製</button></div><pre class="prompt" data-src="P2"></pre></details>
+      <div class="you"><b>你要做的：</b>回答每個矛盾以哪個為準，至少補上 MOQ、價格、交期，並告訴 AI 這次要上架哪些產品。確認後的總表存下來。</div></div></div>
+    <div class="run"><div class="rn">3</div><div><h3>Prompt ③：國際站商品檔</h3><p>每款產品做關鍵詞、3 版標題、痛點、FAQ，填進模板，附生圖 prompt 和自檢結果。先做 1 款。</p>
+      <details class="pr"><summary>Prompt ③：國際站商品檔</summary><div class="bar"><button class="copy" data-t="P3">複製</button></div><pre class="prompt" data-src="P3"></pre></details>
+      <div class="you"><b>你要做的：</b>用對照檔確認內容、挑定標題；AI 給的是表格時，用「選擇性貼上 → 只貼值」貼進模板，覆蓋第 5 列範例；做好圖片後把網址填回 Product image 1–6；先上傳 1 款測試。</div></div></div>
   </div></div>
 
-  <div class="panel" id="p-five"><div class="runs">
-    <div class="run"><div class="rn">1</div><div><h3>資料整理</h3><p>產出商品資料總表，停下來確認。</p>
-      <details class="pr"><summary>Prompt ①：資料整理</summary><div class="bar"><button class="copy" data-t="P1">複製</button></div><pre class="prompt" data-src="P1"></pre></details>
-      <div class="you"><b>你要做的：</b>確認事實、回答矛盾、補充目標買家、痛點、對比優勢、工廠資料。</div></div></div>
-    <div class="run"><div class="rn">2</div><div><h3>英文標題＋批量發品表</h3><p>3 版標題＋欄位對照表，由你自己貼進模板。</p>
-      <details class="pr"><summary>Prompt ②：標題＋批量表</summary><div class="bar"><button class="copy" data-t="P2">複製</button></div><pre class="prompt" data-src="P2"></pre></details>
-      <div class="you"><b>你要做的：</b>挑標題版本、核對字元數；用「只貼值」貼進模板，覆蓋第 5 列範例；先上傳 1 款測試。</div></div></div>
-    <div class="run"><div class="rn">3</div><div><h3>詳情頁腳本</h3><p>照 8 模塊與 AIDA 逐屏寫文案，每屏附建議配圖。</p>
-      <details class="pr"><summary>Prompt ③：詳情頁腳本</summary><div class="bar"><button class="copy" data-t="P3">複製</button></div><pre class="prompt" data-src="P3"></pre></details>
-      <div class="you"><b>你要做的：</b>確認語氣和宣稱屬實，選一個做得到的 CTA 行動誘因。</div></div></div>
-    <div class="run"><div class="rn">4</div><div><h3>圖片規劃</h3><p>6 張主圖＋詳情頁配圖，每張決定用現有照片、AI 處理或補拍。</p>
-      <details class="pr"><summary>Prompt ④：圖片規劃</summary><div class="bar"><button class="copy" data-t="P4">複製</button></div><pre class="prompt" data-src="P4"></pre></details>
-      <div class="you"><b>你要做的：</b>依補拍清單拍照；生圖 prompt 連同產品照片貼到有參考圖功能的工具（例如 Canva）；圖上文字用 Canva 後製。</div></div></div>
-    <div class="run"><div class="rn">5</div><div><h3>上架前自檢</h3><p>上架後逐項檢查，列出優先修改項目。</p>
-      <details class="pr"><summary>Prompt ⑤：上架前自檢</summary><div class="bar"><button class="copy" data-t="P5">複製</button></div><pre class="prompt" data-src="P5"></pre></details></div></div>
-  </div></div>
-
-  <div class="panel" id="p-check"><div class="runs">
-    <div class="run"><div class="rn">1</div><div><h3>檢查已上架的商品</h3><p>貼上商品網址；如果 AI 打不開，改貼標題、詳情頁文字，並上傳主圖截圖。</p>
-      <details class="pr" open><summary>Prompt ⑤：上架前自檢</summary><div class="bar"><button class="copy" data-t="P5">複製</button></div><pre class="prompt" data-src="P5"></pre></details>
-      <div class="you"><b>下一步：</b>拿到 TOP 5 修改清單後，需要重寫標題或詳情頁時，改用三段簡化版從第 1 段開始。</div></div></div>
-  </div></div>
-
-  <div class="note"><b>小提醒：</b>國際站商品頁要用瀏覽器打開才會載入內容，很多 AI 直接讀網址只會看到空白頁。最穩的做法是直接貼上標題、詳情頁文字，並上傳主圖截圖。</div>
+  <div class="note"><b>小提醒：</b>① 和 ② 不一定要在同一個對話裡做。到第 ③ 步時，把兩份確認過的結果一起貼上就可以。</div>
 </div></section>
 
 <section id="rules" class="alt"><div class="wrap">
-  <div class="kicker">不管用哪個版本</div>
+  <div class="kicker">不管用哪一種</div>
   <h2>5 條不能省略的底線</h2>
   <div class="rules">
-    <div class="rule"><div class="ic">1</div><h3>不捏造</h3><p>認證、數據、客戶案例，拿不出證明就不寫。AI 寫的「〔待補〕」要補齊或刪掉，不要直接上架。</p></div>
-    <div class="rule"><div class="ic">2</div><h3>先試 1 款</h3><p>第 1 款跑完整個流程、滿意之後，再當作範本批量處理。</p></div>
-    <div class="rule"><div class="ic">3</div><h3>Excel 只貼值</h3><p>模板的下拉選單指向隱藏工作表，讓 AI 直接改容易壞掉。用「只貼值」貼進模板，先上傳 1 款測試。</p></div>
-    <div class="rule"><div class="ic">4</div><h3>產品不給 AI 重畫</h3><p>AI 只換背景、去字、改構圖。工廠、證書、包裝只用真實照片，圖上文字用 Canva 後製。</p></div>
-    <div class="rule"><div class="ic">5</div><h3>字元數要核對</h3><p>英文標題不超過 128 字元、約 14–16 個單詞。AI 常數錯，用 Word 或線上工具再算一次。</p></div>
+    <div class="rule"><div class="ic">1</div><h3>只寫有證據的事</h3><p>優勢、認證、數字、客戶案例，拿不出證明就不寫。不用 Best Supplier、High Quality 這類空話。</p></div>
+    <div class="rule"><div class="ic">2</div><h3>先試 1 款</h3><p>第 1 款跑完、滿意之後，再當作範本一次處理 5–10 款。</p></div>
+    <div class="rule"><div class="ic">3</div><h3>MOQ、價格不是屬性</h3><p>MOQ、價格、交期是交易條件，填在模板的專屬欄位，不放進產品屬性，也不放進標題。</p></div>
+    <div class="rule"><div class="ic">4</div><h3>產品不給 AI 重畫</h3><p>所有產品圖都以你的照片為底，只換背景、加文字、改構圖。工廠、證書只用真實照片。</p></div>
+    <div class="rule"><div class="ic">5</div><h3>上傳前再核對</h3><p>英文標題不超過 128 字元、約 14–16 個單詞；〔待補〕要補齊；整批上傳前先傳 1 款測試。</p></div>
   </div>
 </div></section>
 
@@ -348,276 +330,118 @@ footer b{color:#fff}
 
 <!-- ===== Prompt 原文 ===== -->
 <script type="text/plain" id="P1"># 背景
-我是台灣的外貿商家，要在阿里巴巴國際站上架商品。請幫我把手上的產品資料整理成一份「商品資料總表」，之後的標題、詳情頁、主圖都會以這份總表為準。
+我是台灣的[產品類別]公司，準備在阿里巴巴國際站經營旺舖。我常說不出自己跟別人比好在哪，只會寫品質好、價格優。請你當我的建站顧問，用問答的方式幫我找出有證據的真實優勢，再寫成對外的定位文案和圖片 prompt。
 
-# 請這樣做
-1. 讀完我提供的所有資料（圖片、型錄、官網、Excel）。圖片要逐張看，包含圖上的文字、標籤、包裝上的資訊。
-2. 先分組：哪些圖片和資料屬於同一款產品，用檔名對應。列出共有幾款產品；分不出來的檔案請列出來問我。
-3. 判斷每款產品的類別：
-   - 標準品（五金、電子配件、日用品）→ 買家要確認「是否匹配」
-   - 定製品（包裝、服裝、禮品、家具）→ 買家要確認「能否實現」
-   - 機械設備（生產設備、加工機械）→ 買家要確認「是否可靠」
-4. 每款產品整理成一列，欄位如下：
-   產品編號｜產品名稱（中）｜Product Name (EN)｜類別｜型號／SKU｜核心賣點（3–5 個）｜主要規格（含單位）｜材質｜尺寸／重量｜顏色／款式｜目標市場｜目標買家｜買家痛點｜對比優勢｜認證｜應用場景｜MOQ｜價格（含幣別）｜交期｜包裝｜物流｜客製選項｜工廠與信任資料｜來源檔案｜待補項目
-5. 另外列一張「照片清單」：產品編號｜檔名｜內容（白底產品／細節／場景／包裝／工廠／認證）｜解析度｜可用在哪張主圖｜問題（有沒有文字、別人的 Logo、不是正方形）
+# 我的資料（有的話）
+[貼上公司簡介、官網網址、型錄，或附上工廠／團隊照片]
+
+# 問答方式
+- 一次只問一題，每題附上回答範例或選項，讓我可以直接選或改
+- 第一題先問公司類型：工廠／貿易商／工貿一體，後面的題目依類型調整（例如貿易商不問產線）
+- 從「大陸同款比我便宜嗎？那客人為什麼還跟我買？」開始問，再依我的回答追問：老客戶為什麼回購、品質與品管、交期與產能、客製彈性、溝通服務、台灣製造
+- 我回答「品質好」這類形容詞時，追問到有數字、年資、案例或文件為止，最多追問 2 次
+- 我可以說「跳過」或「不知道」，跳過的題目列到最後
+- 問完後整理 3–5 張優勢卡（優勢｜證據｜英文寫法｜證據強度：強、中、弱），等我確認。只有強、中可以寫進文案
+
+# 優勢卡確認後，請產出
+1. 公司定位文案（英文正式版＋中文對照）
+   - 一句話定位：15 個英文單詞以內（我們是誰＋為誰＋解決什麼）
+   - 公司簡介：100–150 個英文單詞
+   - 核心優勢 3–5 個：標題＋一句說明＋證據
+   - 適合的買家，以及為什麼
+   - 合作方式：只寫我確認過的 MOQ、打樣、客製、交期
+   - 依公司類型調整重點：工廠講產線、產能、品管、打樣；貿易商講選品、合作工廠、驗貨、一次買齊，不能自稱工廠；工貿一體要讓買家分清楚哪些自製、哪些外包
+2. 旺舖橫式 Banner prompt（1960×900 px），給 1–2 個方向：一側放主視覺，另一側留白放英文標語；有照片時以我提供的照片為底
+3. 共用主圖 prompt 3 個（1000×1000 px 正方形），放在每款商品的第 4–6 張主圖，只講公司、不講特定產品：
+   - 圖 4 公司實力（工廠：產線、設備、產能；貿易商：倉庫、選品團隊、合作工廠數）
+   - 圖 5 品管與認證（沒有認證就改成品管流程，不放任何認證標誌）
+   - 圖 6 合作流程（工廠：OEM／ODM 客製流程；貿易商：一站式採購流程）
+   每張寫明：要用哪張照片當底（沒有就列出要我提供什麼）、英文大標 6 個單詞以內、最多 3 個英文短重點
+4. 「補上會更有說服力」清單：沒有證據或被跳過的項目（只給我看，不放進文案）
 
 # 規則
-- 資料裡找不到的欄位寫「〔待補〕」，不要推測。認證、目標市場、規格數字、價格、MOQ 尤其不能猜。
-- 從外觀判斷、但資料沒寫明的，標「（推測，請確認）」。
-- 同一項規格在不同資料裡數值不同，兩個值都寫出來，列在最後的「待確認」，不要自己挑一個。
-- 每一項註明來自哪個檔案。
+- 只寫有證據的事，不用 Best Supplier、High Quality、Professional、No.1 這類無法證明的詞
+- 所有圖片 prompt 都要寫進這些底線：不使用真實品牌商標、名人肖像、競品 Logo；不虛構證書、獎項、客戶 Logo；圖上文字用英文且拼字正確；嚴禁亂碼文字、扭曲或多餘手指、變形、多餘配件
+- 跟我溝通用繁體中文，口語好懂
 
-# 完成後
-1. 用表格列出總表和照片清單；如果你能產出檔案，請另外給我一份 Excel。
-2. 列出「待補與待確認清單」。
-3. 特別問我這四項，因為圖片通常看不出來，但詳情頁最需要：目標買家、買家痛點、對比優勢（最好有數字）、工廠資料（年資、產能、出口國家）。
-4. 停下來，等我確認或補充後再繼續。
-
-# 我的資料
-〔上傳圖片、型錄、Excel，或貼上官網網址〕</script>
-
+現在請開始問第一題。</script>
 <script type="text/plain" id="P2"># 背景
-延續上一步確認好的「商品資料總表」。請幫我產生英文標題，並把資料對應到國際站批量發品模板 bulk-upload-template.xlsx 的欄位。目標是標題能被買家搜尋到，模板上傳後不會被退回。
-
-# A. 關鍵詞
-每款產品提取 3 層關鍵詞，各 3–5 個：
-- 核心詞：買家最常搜尋的產品大類名稱＋最重要屬性
-- 屬性詞：規格、認證、材質
-- 場景詞：應用場景、適配資訊、差異化亮點
-我有提供後台關鍵詞或同行標題時，請優先使用；沒有的話，請註明「以下為建議關鍵詞，請到後台驗證搜尋熱度」。
-
-# B. 每款產品 3 版英文標題（公式不必 100% 套用）
-- 流量版：核心關鍵詞＋產品名稱＋屬性詞1＋屬性詞2＋應用場景
-- 轉化版：核心賣點＋產品名稱＋核心關鍵詞＋差異化屬性＋認證資訊
-- 長尾版：應用場景＋產品名稱＋精確規格＋替代資訊＋特殊屬性
-
-# C. 標題規則
-- 前 5 個單詞放核心關鍵詞；第 5–10 個詞放屬性詞；第 10 個詞以後放場景詞或長尾詞
-- 不超過 128 個字元（含空格），約 14–16 個單詞
-- 不用 Factory、Manufacturer、Supplier、High Quality、Best Price、Hot Sale 開頭
-- 同一個詞不重複出現
-- 不放其他品牌名稱或商標
-- 〔待補〕或還沒確認的規格、認證，不放進標題
-- 不用 ! 等特殊符號
-
-# D. 標題輸出
-用表格列出：產品｜版本｜英文標題｜字元數（含空格）｜單詞數｜核心詞在第幾個單詞｜中文對照｜適合情況
-請逐字仔細計算字元數。
-
-# E. 批量發品模板欄位對照
-1. 先讀我附上的模板，列出要填的欄位，標示哪些是必填（欄名前有 *）、哪些有下拉選單，以及下拉選項有哪些。
-2. 不要直接修改或重新產生 Excel 檔。請改成產出一張「欄位對照表」：每款產品一列，欄位順序和模板完全一樣，讓我可以整列複製貼進模板。
-3. 標題欄填流量版。
-4. 有下拉選單的欄位，只能用模板既有的選項。
-5. 商品頁上的文字用英文。
-6. 圖片欄位要填已上傳到國際站圖片銀行的網址，沒有就留空。
-7. 不知道的欄位留空，並在表格下方列出「必填但還沒有資料」的欄位。
+我是台灣的[產品類別]供應商，準備在阿里巴巴國際站上架產品。我的產品資料很亂，請幫我分類、歸納成一份商品資料總表，讓我知道手上有什麼、缺什麼、哪裡互相矛盾。這一步只整理事實，不寫文案、不寫標題。
 
 # 我的資料
-商品資料總表：〔上一步確認的總表，或重新貼上〕
-模板：bulk-upload-template.xlsx（已附上）
-後台關鍵詞或同行標題（選填）：〔貼上〕</script>
+[附上圖片、PDF、Excel，或貼上官網網址]
 
+# 請你這樣做
+1. 全部讀完：圖片逐張看（包含圖上的文字、標籤、包裝資訊）；PDF、官網、Excel 的每個工作表都要讀
+2. 分類分組：先分產品類別，再判斷哪些檔案屬於同一款產品，依序編號 P01、P02…；無法判斷歸屬的檔案列出來問我；資料裡寫著停產、舊款的項目要標出來
+3. 整理核心屬性：類別、產品名稱、型號／SKU、主要規格（含單位）、材質、尺寸／重量、顏色／款式、核心賣點（資料裡寫到的才算）、應用場景、認證。每一項註明出處（哪個檔案、哪一頁、哪張圖）
+4. 另外檢查交易條件：MOQ、價格（含幣別與 FOB 等條件）、交期、包裝、樣品、物流、客製選項。這些不是產品屬性，請另外列一張表，每款產品的每一項標 ✅ 有 或 ❌ 缺
+5. 標出待補與矛盾：
+   - 找不到的寫〔待補〕，不要推測
+   - 同一項資訊在不同資料裡不一樣，全部列出來，不要自己選一個
+   - 從照片推測的資訊標「（推測，請確認）」
+   - 幣別或單位混用（NT$、USD、元）也列為矛盾
+
+# 請產出（用表格呈現）
+1. 商品資料總表（中文版）：每款產品一列
+2. Product Master（英文版）：同樣的欄位與順序；產品名稱用買家常用的通用英文名稱，規格用國際單位
+3. 交易條件檢查表：產品 × MOQ／價格／交期／包裝／樣品／物流／客製選項
+4. 待補與矛盾清單：產品編號｜類型｜欄位｜說明
+
+最後用一小段話告訴我：共有幾款產品、最需要我先補的 3 件事。然後停下來，等我確認。</script>
 <script type="text/plain" id="P3"># 背景
-延續已確認的「商品資料總表」。請幫我寫國際站商品詳情頁的腳本。詳情頁是買家點擊之後、發詢盤之前的說服環節，目標是讓買家看完願意發詢盤。
+我要在阿里巴巴國際站批量上架產品。以下是我已確認的公司定位和商品資料總表，請幫我做成可以直接匯入的批量發品檔，以及一份中文對照檔。只能使用這兩份資料裡的事實，缺的寫〔待補〕。
 
-# 詳情頁要回答買家 5 個問題
-1. 能不能解決我的問題？（賣點）
-2. 參數適不適合我？（參數表）
-3. 用在我的場景效果如何？（場景）
-4. 為什麼選你，不選別人？（對比）
-5. 你靠不靠譜？（信任證據）
+# 已確認的資料
+[貼上 Prompt ① 確認後的公司定位]
+[貼上 Prompt ② 確認後的商品資料總表]
+[附上批量發品模板 bulk-upload-template.xlsx]
+[選填：後台關鍵詞資料或同行標題]
 
-# 結構：照 AIDA 排 8 個模塊
-- 第 1 屏｜核心賣點 Banner（Attention）：場景大圖＋一句話賣點（少於 15 個英文單詞），從買家痛點出發。不放工廠照。
-- 第 2 屏｜產品參數表（Interest）：表格；關鍵參數＋商務參數（MOQ、交期、包裝、貿易條款）；國際單位。
-- 第 3–4 屏｜賣點深度解讀（Interest）：3–5 個賣點，每個一張圖＋一句話；用 FAB 寫法：特點 → 優勢 → 買家好處。
-- 第 5 屏｜應用場景（Interest／Desire）：3–5 個真實場景，產品在使用中。
-- 第 6 屏｜對比優勢（Desire）：「我們 vs 一般供應商」，用數據不用形容詞，不貶低競品。
-- 第 7 屏｜信任背書（Desire）：工廠、認證、出貨紀錄、具體數字。
-- 第 8 屏｜包裝物流（Desire）：包裝方式、保護措施、箱規、物流時效。
-- 最後一屏｜CTA（Action）：明確引導語＋一個行動誘因（免費樣品、24h 報價、快速交期），語氣是邀請，不是求著買。
+# 先做 1 款
+先完整做第 1 款產品，等我確認後，其他產品比照同樣的結構和語氣，一次處理 5–10 款。
 
-# 寫作規則
-- 痛點只能用總表的「買家痛點」。總表沒有就寫〔待補〕，可以附 2–3 個常見痛點範例讓我挑，但要標明是範例。
-- 數字、認證、案例都要能對回總表；總表沒有的寫〔待補〕，不要自己編。
-- 好例子：IP65 Waterproof – Perfect for Outdoor Projects；15 years / 80 countries / 5000+ clients
-- 壞例子：High Quality Best Price From Professional Factory；We are professional and reliable
-- 不要以工廠照或辦公室照結束，最後一屏一定是 CTA。
-- 文案用英文，附中文對照。
-
-# 每一屏的輸出格式
-- 英文標語／英文內文
-- 中文對照
-- 建議配圖：畫面描述
-- 圖片來源：現有照片（寫檔名）／AI 改背景／待補拍
-- 依據：用到總表的哪些欄位
-
-# 完成後
-1. 先寫第 1 款產品，列出所有〔待補〕和需要我提供證據的宣稱（例如認證證書、測試報告）。
-2. 停下來，等我確認語氣和內容後，其他產品再比照同樣的格式和語氣寫。</script>
-
-<script type="text/plain" id="P4"># 背景
-延續已確認的「商品資料總表」和「詳情頁腳本」。請幫我規劃國際站的 6 張主圖和詳情頁配圖，目標是買家一路看下來就願意發詢盤。
-
-# 6 張主圖的順序（每張回答買家一個問題）
-1. 產品主圖：產品居中、乾淨背景、一個核心賣點 → 看懂產品
-2. 細節展示：關鍵細節、工藝、材質 → 看見工藝
-3. 產品優勢：參數翻成好處，3–4 個賣點＋圖示 → 看到優勢
-4. 應用場景：真實使用中，不是白底擺拍 → 確認匹配
-5. 包裝運輸：包裝方式、保護措施、出貨實拍 → 消除顧慮
-6. 服務保障：認證、工廠、MOQ、交期、售後 → 建立信任
-
-依類別調整重點：
-- 標準品：放型號尺寸對比表、材質參數、檢測
-- 定製品：放材質／顏色／款式選項、Logo 工藝、客製流程、起訂量、打樣週期與交期
-- 機械設備：放核心產能數據、結構與關鍵部件、運行過程、工廠與售後
-
-# 每張圖的來源，三選一
-1. 現有照片：從照片清單挑，寫明檔名。
-2. AI 處理：用真實產品照當參考圖，只換背景、去掉文字、改成正方形。不要讓 AI 重畫產品本體。
-3. 補拍：沒有可用照片，或 AI 不能代替的（細節、包裝、工廠、真實客戶案例）。
-工廠、證書、包裝、出貨照片不能用 AI 生成。
-
-# 圖上文字
-賣點、規格數字、認證名稱這些圖上文字，請單獨列出英文版本，我會在 Canva 等設計工具後製加上。生圖 prompt 裡不要要求 AI 生成文字。
-
-# AI 生圖 prompt 規則（英文）
-- 以我提供的產品照片為參考圖，商品主體完全一致：不改結構、材質、顏色、比例
-- 1000×1000 px 方形構圖，同一款產品的圖片風格一致
-- 商業攝影級：自然光影、微景深、清晰，看不出 AI 痕跡
-- 不使用真實品牌商標、名人肖像、競品 Logo
-- 嚴禁：亂碼文字、扭曲或多餘的手指、產品變形、多餘配件
-
-# 輸出格式
-1. 主圖規劃表：位置｜目的｜畫面描述｜圖上文字（英文）｜來源｜檔名或 AI prompt
-2. 詳情頁配圖表：依詳情頁腳本每一屏的「建議配圖」逐一規劃
-3. AI 生圖 prompt：需要 AI 處理的每一張，各附一段英文 prompt
-4. 補拍清單：用途｜要拍什麼｜拍攝建議
-5. 現有照片的問題：解析度不足、不是正方形、背景雜亂、有文字或別人的 Logo
-6. 優先順序：先做哪幾張最划算
-
-完成後停下來，等我確認。</script>
-
-<script type="text/plain" id="P5"># 背景
-我是台灣的外貿商家，在阿里巴巴國際站上架了商品。我想知道這個商品頁的標題、主圖、詳情頁，哪些地方沒做好，會影響買家搜尋、點擊和發詢盤。請依照下面的「發品檢查清單」逐項檢查，告訴我哪些做到了、哪些沒做到，以及具體要怎麼改。
-
-# 開始檢查前
-1. 先讀完我在最後貼上的商品網址或內容。
-2. 如果你打不開網址，或看不到圖片，請直接告訴我「哪些部分看不到」，請我貼上文字或上傳截圖。不要用猜的。
-3. 頁面上的價格幣別會跟著瀏覽帳號的地區變，判斷價格前請先確認幣別。
-4. 先判斷這個商品屬於哪一類：
-   - 標準品（五金、電子配件、日用品）→ 買家要確認「是否匹配」
-   - 定製品（包裝、服裝、禮品、家具）→ 買家要確認「能否實現」
-   - 機械設備（生產設備、加工機械）→ 買家要確認「是否可靠」
-
-# 發品檢查清單
-
-## A. 標題（讓買家搜得到）
-A1 前 5 個詞：有沒有放最核心的關鍵詞（產品大類名稱＋最重要屬性）？
-A2 前 5 個詞：有沒有被 Factory、Manufacturer、Supplier、High Quality 這類低價值詞佔掉？
-A3 第 5–10 個詞：有沒有放核心屬性詞（規格、認證、材質）？
-A4 第 10 個詞以後：有沒有放場景詞或長尾詞？
-A5 英文標題：核心關鍵詞有沒有放在前 5 個單詞內？
-A6 長度：中文標題約 40–60 字；英文標題不超過 128 個字元（含空格）、約 14–16 個單詞。請實際算出字元數和單詞數。
-A7 有沒有違規詞、重複堆疊的關鍵詞，或讀起來不通順的地方？
-
-## B. 主圖（讓買家點進來）
-B1 第 1 張｜產品主圖：主體清楚、背景乾淨、有一個核心賣點
-B2 第 2 張｜細節展示：關鍵細節、工藝、材質
-B3 第 3 張｜產品優勢：參數有沒有翻譯成買家能得到的好處
-B4 第 4 張｜應用場景：真實使用場景，不是白底擺拍
-B5 第 5 張｜包裝運輸：包裝方式、保護措施、出貨實拍
-B6 第 6 張｜服務保障：認證、工廠、MOQ、交期、售後
-B7 依類別：標準品看型號尺寸對比、材質參數、檢測認證；定製品看材質顏色選項、Logo 工藝、客製流程、起訂量、打樣與交期；機械設備看產能數據、關鍵部件、運行過程、參數表、工廠與售後
-B8 圖片品質：1000×1000、風格統一；沒有亂碼文字、產品變形、扭曲的手、多餘配件
-
-## C. 詳情頁（讓買家發詢盤）
-C0 有沒有回答買家 5 個問題：能不能解決我的問題（賣點）、參數適不適合我（參數表）、用在我的場景效果如何（場景）、為什麼選你（對比）、你靠不靠譜（信任）
-C1 是否照 AIDA 的順序：抓住注意 → 引發興趣 → 激發欲望 → 引導行動
-C2 模塊 1｜賣點 Banner：大圖＋一句話賣點（少於 15 個英文單詞），沒有把工廠照放在第 1 屏
-C3 模塊 2｜參數表：表格呈現，關鍵參數與商務參數齊全，國際單位。另外檢查全頁規格是否一致：屬性欄、參數表、詳情頁文字、圖片上的數字，同一項規格不能出現不同數值，單位不能填錯
-C4 模塊 3｜賣點解讀：3–5 個賣點，每個一張圖＋一句話，用 FAB 寫法，有佐證
-C5 模塊 4｜應用場景：3–5 個真實場景，產品在使用中
-C6 模塊 5｜對比優勢：「我們 vs 一般供應商」，用數據，不貶低競品
-C7 模塊 6｜信任背書：工廠、認證、出貨紀錄、具體數字；說法前後一致
-C8 模塊 7｜包裝物流：包裝實拍、保護措施、箱規、物流時效
-C9 模塊 8｜CTA：明確引導語＋一個行動誘因，語氣是邀請
-C10 致命錯誤：最後一張放工廠照就結束？沒有引導語？CTA 太長太複雜？
-
-# 評分方式
-✅ 已做到　⚠️ 部分做到　❌ 沒做到　❓ 看不到、無法判斷（請說明需要我補什麼）
-
-# 輸出格式
-1. 商品類別判斷＋一句話總評
-2. 總分：✅ 幾項／⚠️ 幾項／❌ 幾項
-3. 檢查表：項目編號｜檢查項目｜結果｜我看到的現況｜建議怎麼改
-   規格前後不一致時，另列對照表：規格項目｜屬性欄｜參數表｜詳情頁文字｜圖片
-4. 優先修改 TOP 5：依對曝光與詢盤的影響排序，寫出具體做法
-5. 標題改寫：流量版、轉化版、長尾版各 1 個英文標題（不超過 128 字元、約 14–16 個單詞、核心詞在前 5 個單詞內），標註字元數並附中文對照；還沒確認的規格不要放進標題
-6. 補拍與補資料清單
-
-# 注意事項
-- 只根據實際看到的內容判斷，不捏造認證、數據或客戶案例；需要補的標示「〔待補：…〕」。
-- 說明用繁體中文；要放到商品頁上的文案用英文。
-- 建議要具體到「改哪裡、改成什麼」。
-
-# 我的商品
-商品網址：〔貼上網址〕
-（如果打不開網址，請改貼標題、詳情頁文字，並上傳主圖截圖）</script>
-
-<script type="text/plain" id="PM"># 背景
-我是台灣的外貿商家，要在阿里巴巴國際站上架商品。延續已確認的「商品資料總表」，請一次幫我完成標題、批量發品表、詳情頁腳本和圖片規劃。目標是標題搜得到、模板上傳不被退回、買家看完願意發詢盤。
-
-# 做法
-- 一次最多處理 3 款產品。一款產品的 A–D 全部做完，再做下一款。
-- 如果一次寫不完，做完一款就停下來，告訴我「輸入『繼續』做下一款」。
-- 只用總表裡的事實。總表沒有的資料寫「〔待補〕」，不要編造認證、數據、客戶案例。
-- 放到商品頁上的文字用英文，附中文對照；說明用繁體中文。
-
-# A. 關鍵詞與標題
-1. 提取核心詞、屬性詞、場景詞各 3–5 個。我沒有提供後台關鍵詞時，註明「建議關鍵詞，請到後台驗證」。
-2. 產生 3 版英文標題（公式不必 100% 套用）：
+# 每款產品請做
+1. 關鍵詞：核心詞、屬性詞、場景詞各 3–5 個。我沒提供後台關鍵詞時，註明「建議關鍵詞，請到後台驗證搜尋熱度」
+2. 3 版英文標題（公式不必 100% 套用）
    - 流量版：核心關鍵詞＋產品名稱＋屬性詞1＋屬性詞2＋應用場景
    - 轉化版：核心賣點＋產品名稱＋核心關鍵詞＋差異化屬性＋認證資訊
    - 長尾版：應用場景＋產品名稱＋精確規格＋替代資訊＋特殊屬性
-3. 規則：核心關鍵詞在前 5 個單詞；不超過 128 字元（含空格）、約 14–16 個單詞；不用 Factory、Manufacturer、Supplier、High Quality 開頭；同一個詞不重複；不放別人的品牌；〔待補〕的規格和認證不放進標題。
-4. 用表格列出：版本｜標題｜字元數｜單詞數｜中文對照。字元數請逐字仔細計算。
+   每個標題 14–16 個英文單詞，且不超過 128 字元（含空格），前 5 個單詞要有核心關鍵詞。不用 Factory、Manufacturer、Supplier、High Quality、Best Price、Hot Sale 開頭；不放 MOQ、價格、交期；不放 Best、No.1、Top、Cheapest；不放別人的品牌；同一個詞不重複
+3. 買家痛點 2–3 個：買家擔心什麼 → 這款產品或我們怎麼解決。解決方式只能用我確認過的事實
+4. 專屬 FAQ 3–5 題：要跟這款產品有關；答不出來的題目不要放
+5. Product description（英文純文字，照這個結構，段落之間空一行）：
+   Overview → Buyer Challenges & Our Solutions → Key Specifications → Why Work With Us（從公司定位挑 2–3 個相關優勢）→ FAQ（Q: / A: 格式）
+6. 填模板欄位
+   - 屬性（Product attribute name/value 1–5）只放產品特徵，絕對不放 MOQ、價格、交期、包裝、付款條件
+   - MOQ 和價格填在專屬欄位：Sell product by、Unit、Currency、Pricing type、Tiered pricing 1–3＋MOQ 1–3（或 Range pricing）
+   - 有下拉選單的欄位只能用模板裡的選項
+   - 匯入檔的標題用流量版
+   - Product image 1–6 要填圖片銀行的網址，先留空
+   - 國際站預設模板從第 5 列開始填（覆蓋範例列），不改欄位名稱、順序和工作表
+7. 生圖 prompt（圖 1–3，1000×1000 px），每個都以「以我提供的照片為底，不改產品的形狀、顏色、材質、細節」開頭：
+   - 圖 1 產品主圖：產品居中、乾淨背景、一個核心賣點
+   - 圖 2 細節展示：關鍵細節、工藝、材質
+   - 圖 3 產品優勢＋應用場景：把參數翻成好處，產品在真實使用中，不是白底擺拍
+   - 圖 4–6 使用 Prompt ① 的共用主圖
 
-# B. 批量發品表欄位對照
-1. 讀我附上的 bulk-upload-template.xlsx，照模板欄位順序產出「欄位對照表」，讓我自己貼進模板。不要直接修改或重新產生 Excel。
-2. 標題欄填流量版；下拉欄位只用模板既有選項；圖片欄位要填國際站圖片銀行網址，沒有就留空。
-3. Product description 欄位填 C 的詳情頁文案總結。
-4. 列出「必填但還沒有資料」的欄位。
+# 請產出兩個檔案
+1. 匯入檔（全英文）：照模板填好，可以直接上傳；缺資料的必填欄位留空並標黃色
+2. 對照檔（中文）：商品順序和編號跟匯入檔一致，包含 4 個工作表
+   - 欄位對照：欄位英文名｜欄位中文名｜英文內容｜中文翻譯
+   - 標題與關鍵詞：3 版標題（英文＋中文）、字元數、單詞數、適合情況、3 層關鍵詞
+   - 生圖 Prompt：圖 1–3 的 prompt，圖 4–6 註明使用共用主圖
+   - 自檢結果：每款產品逐項標 ✅／⚠️／❌ 並說明
+如果你不能產生 Excel 檔，就用表格分別列出匯入檔每一列的內容，以及對照檔的 4 張表。
 
-# C. 詳情頁腳本（照 AIDA 排 8 個模塊）
-詳情頁要回答買家 5 個問題：能不能解決我的問題、參數適不適合我、用在我的場景效果如何、為什麼選你、你靠不靠譜。
-- 第 1 屏｜賣點 Banner：場景大圖＋一句話賣點（少於 15 個英文單詞），從買家痛點出發
-- 第 2 屏｜參數表：關鍵參數＋商務參數（MOQ、交期、包裝、貿易條款）
-- 第 3–4 屏｜賣點解讀：3–5 個賣點，用 FAB（特點 → 優勢 → 買家好處）
-- 第 5 屏｜應用場景：3–5 個真實場景
-- 第 6 屏｜對比優勢：用數據，不貶低競品
-- 第 7 屏｜信任背書：工廠、認證、具體數字
-- 第 8 屏｜包裝物流
-- 最後一屏｜CTA：引導語＋一個做得到的行動誘因，語氣是邀請
-每一屏列出：英文文案｜中文對照｜建議配圖｜圖片來源（現有照片／AI 處理／補拍）。痛點只用總表裡的，沒有就寫〔待補〕。
-
-# D. 圖片規劃
-1. 6 張主圖：① 產品主圖 ② 細節 ③ 優勢 ④ 場景 ⑤ 包裝 ⑥ 服務保障，依產品類別調整重點。
-2. 詳情頁配圖：照 C 每一屏的「建議配圖」規劃。
-3. 每張圖的來源三選一：現有照片（寫檔名）／AI 處理（只換背景、去字、改正方形，不重畫產品）／補拍。工廠、證書、包裝不能用 AI 生成。
-4. 需要 AI 處理的圖，附英文生圖 prompt：以產品照為參考圖、產品完全不變、1000×1000、商業攝影級、不生成文字、不用他人商標。
-5. 圖上要放的英文字另外列出，我會用 Canva 後製。
-6. 列出補拍清單。
-
-# 全部完成後
-列出所有產品的「待補清單」：哪款產品｜哪個部分｜還缺什麼。
-
-# 我的資料
-商品資料總表：〔上一段確認的總表，或重新貼上〕
-模板：bulk-upload-template.xlsx（已附上）
-產品照片：〔開新對話時請重新上傳〕
-後台關鍵詞或同行標題（選填）：〔貼上〕</script>
+# 自檢項目（請實際數字元和單詞，不要估計）
+- 標題不超過 128 字元、14–16 個單詞、核心詞在前 5 個單詞、開頭沒有禁用詞
+- 標題和屬性裡沒有 MOQ、價格、幣別、交期
+- 必填欄位都有值，下拉欄位的值都在選項內
+- 標題和描述沒有 Best、No.1、Top、Cheapest、World-class、Leading
+- 匯入內容沒有〔待補〕
+- 描述有 Buyer Challenges & Our Solutions 和 FAQ（至少 3 題）
+- 圖 1–3 都有 prompt，而且都以我提供的照片為底</script>
 
 <script>
 // fill prompt blocks
@@ -647,36 +471,33 @@ function showPanel(p){
 document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>showPanel(t.dataset.p)));
 // quiz
 const ans={};
-const V={
-  skill:{t:'A｜Skill 版',d:'你的 AI 工具可以安裝技能，規則都裝好了，還會自動檢查標題、安全地填好 Excel。',
-    w:['一句話就能開始，不用貼長 prompt','標題字元數自動檢查','Excel 在原模板上填寫，下拉選單不會壞','每一步仍會停下來讓你確認']},
-  three:{t:'B｜三段簡化版',d:'你的資料大多齊全，產品數量不多。只要確認一次，就能一口氣產出標題、批量表、詳情頁和圖片規劃。',
-    w:['只需停下來確認 1 次','任何 AI 都能用','最快看到完整成果']},
-  threeBatch:{t:'B｜三段簡化版（分批）',d:'你的資料齊全，但產品比較多。用三段版，每次第 2 段只放 3 款產品，分批跑。',
-    w:['資料齊全，不需要每一步都停','每批 3 款，品質不會往下掉','先用第 1 款確認風格，再當範本']},
-  five:{t:'C｜五段完整版',d:'你的資料還有很多要補，每一步都停下來確認，最不容易出錯。',
-    w:['資料缺的時候，AI 不會自己亂補','錯誤在每一步就被攔下','要改哪裡，只重跑那一步']},
-  check:{t:'D｜只做自檢',d:'商品已經上架，先用自檢清單找出哪裡沒做好，拿到優先修改的 5 件事。',
-    w:['5 分鐘拿到修改清單','知道先改標題、主圖還是詳情頁','需要重寫時，再接三段簡化版']}
-};
 function decide(){
-  if(ans.status!=='live' && Object.keys(ans).length<3) return null;
-  if(ans.status==='live') return {k:'check',p:'check',c:'c-check',alt:'要重寫標題或詳情頁時，接著用「B｜三段簡化版」。'};
-  if(ans.data==='thin') return {k:'five',p:'five',c:'c-five',alt:'資料補齊之後，下一批產品可以改用「B｜三段簡化版」。如果你的 AI 工具可以安裝技能，也可以用「A｜Skill 版」。'};
-  if(ans.qty==='many') return {k:'threeBatch',p:'three',c:'c-three',alt:'想每一步都仔細把關，可以改用「C｜五段完整版」；AI 工具可以安裝技能的話，「A｜Skill 版」最省事。'};
-  return {k:'three',p:'three',c:'c-three',alt:'想每一步都仔細把關，可以改用「C｜五段完整版」；AI 工具可以安裝技能的話，「A｜Skill 版」最省事。'};
+  if(Object.keys(ans).length<3) return null;
+  const steps=[];
+  if(ans.pos==='no') steps.push('①');
+  if(ans.data==='messy') steps.push('②');
+  steps.push('③');
+  let t,d,w=[];
+  if(steps.length===3){t='從 ① 開始，三步都做';d='先問出你的真實優勢，再整理產品資料，最後產出商品檔。① 和 ② 可以對調。';}
+  else if(steps[0]==='②'){t='跳過 ①，從 ② 開始';d='你已經說得出自己的優勢，直接整理產品資料，再產出商品檔。';
+    w.push('做 ③ 時，把現有的公司介紹和優勢（含證據）一起貼上');}
+  else if(steps[0]==='①'){t='從 ① 開始，跳過 ②';d='產品資料已經整理好，但需要先找出能打動買家的優勢，標題、痛點和 FAQ 才寫得出說服力。';
+    w.push('你的產品表要有 MOQ、價格、交期；缺的話還是先跑一次 ②');}
+  else {t='直接做 ③';d='定位和產品資料都已經準備好，直接產出可以匯入的商品檔。';
+    w.push('貼上現有的公司介紹（含證據）和完整的產品表');}
+  w.unshift('要做的步驟：'+steps.join(' → '));
+  if(ans.qty==='many') w.push('產品多：③ 先做 1 款，確認後當範本，每次 5–10 款');
+  else w.push('產品少：③ 一款一款做，每款都看一次對照檔的自檢結果');
+  w.push('AI 工具能上傳技能就用 A｜Skill 版，不能就用 B｜三段 prompt 版');
+  return {t,d,w};
 }
 function render(){
   const r=decide();
-  document.querySelectorAll('.vcard').forEach(c=>c.classList.remove('rec'));
-  if(!r){return;}
-  const v=V[r.k];
-  document.getElementById('r-title').textContent=v.t;
-  const d=document.getElementById('r-desc');d.textContent=v.d;d.classList.remove('empty');
-  document.getElementById('r-why').innerHTML=v.w.map(x=>'<li>'+x+'</li>').join('');
-  const go=document.getElementById('r-go');go.style.display='inline-block';go.dataset.p=r.p;
-  const alt=document.getElementById('r-alt');alt.style.display='block';alt.textContent='第二選擇：'+r.alt;
-  document.getElementById(r.c).classList.add('rec');
+  if(!r) return;
+  document.getElementById('r-title').textContent=r.t;
+  const d=document.getElementById('r-desc');d.textContent=r.d;d.classList.remove('empty');
+  document.getElementById('r-why').innerHTML=r.w.map(x=>'<li>'+x+'</li>').join('');
+  document.getElementById('r-go').style.display='inline-block';
 }
 document.querySelectorAll('.q').forEach(q=>{
   q.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{
@@ -684,7 +505,6 @@ document.querySelectorAll('.q').forEach(q=>{
     ans[q.dataset.q]=o.dataset.v;render();
   }));
 });
-document.getElementById('r-go').addEventListener('click',e=>{showPanel(e.currentTarget.dataset.p);});
 </script>
 </body>
 </html>
